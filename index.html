@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Currency Converter</title>
+</head>
+<body>
+
+<h2>Multi Currency Converter</h2>
+
+<input id="amount" placeholder="Amount">
+
+<select id="from">
+  <option>USD</option>
+  <option>INR</option>
+  <option>EUR</option>
+  <option>GBP</option>
+  <option>JPY</option>
+</select>
+
+<select id="to">
+  <option>INR</option>
+  <option>USD</option>
+  <option>EUR</option>
+  <option>GBP</option>
+  <option>JPY</option>
+</select>
+
+<button onclick="convert()">Convert</button>
+
+<p id="result"></p>
+
+<script>
+function convert(){
+ let a = document.getElementById("amount").value;
+ let f = document.getElementById("from").value;
+ let t = document.getElementById("to").value;
+
+ fetch(`http://127.0.0.1:5000/convert?from=${f}&to=${t}&amount=${a}`)
+ .then(res => res.json())
+ .then(data => {
+   document.getElementById("result").innerText = "Result: " + data;
+ });
+}
+</script>
+
+</body>
+</html>
